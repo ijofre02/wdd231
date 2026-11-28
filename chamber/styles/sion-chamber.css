@@ -1,11 +1,11 @@
 :root {
   --primary-color: #151515;
-  --secondary-color: #777777;
+  --secondary-color: #eee;
   --background-color: #F7F7F5;
-  --text-color: #202020;
+  --text-color: #151515; /* Search for other */
   --accent-color: #C5A45B;
   --font-body: "Inter", sans-serif;
-  --font-heading: "Oswald", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif; /* I like more tan Oswald (try Outfit or Quicksand too) */
 }
 
 * {
@@ -28,7 +28,7 @@ header {
   grid-template-columns: 48px auto 44px;
   padding: 5px 0 5px 10px;
   align-items: center; /* I change end for center */
-  border-bottom: solid 1px #ddd;
+  border-bottom: solid 1px var(--accent-color);
   column-gap: 8px;
 }
 
@@ -40,8 +40,8 @@ header img {
 }
 
 header span {
-  font-size: 1.2rem;
-
+  font-size: 1.4rem;
+ font-family: var(--font-body);
 }
 
 /* ============ HAMBURGUER ============*/
@@ -93,13 +93,13 @@ header span {
 
 .navigation li.current a {
   background-color: var(--accent-color);
-  color: #000;
-  font-weight: bold;
+  color: var(--background-color);
+  font-weight: 600;
 }
 
 .navigation a:hover {
   background-color: var(--accent-color);
-  color: #000;
+  color: var(--primary-color);
 }
 
 h1 {
@@ -111,7 +111,7 @@ h1 {
 /* ========= FOOTER ========== */
 
 footer {
-  background-color: #eee;
+  background-color: var(--secondary-color);
   padding: 1rem 10px;
   text-align: center;
 }
@@ -129,7 +129,7 @@ footer {
   align-items: center;
   width: 44px;
   height: 44px;
-  border: #ccc solid 1px;
+  border: var(--accent-color) solid 1px;
   /* red dashed 1px; This helps just to see */
   border-radius: 22px;
 }
@@ -140,7 +140,7 @@ footer {
 }
 
 .social a:hover {
-  background-color: #ddd;
+  background-color: var(--accent-color);
 }
 
 p {
@@ -164,7 +164,7 @@ main {
 
 .view-buttons button {
   padding: .6rem 2rem;
-  border: 1px solid var(--primary-color);
+  border: 1px solid var(--accent-color);
   background: transparent;
   color: var(--text-color);
   cursor: pointer;
@@ -173,8 +173,8 @@ main {
 
 .view-buttons button:hover,
 .view-buttons button[aria-pressed="true"] {
-  background: var(--primary-color);
-  color: white;
+  background: var(--accent-color);
+  color: var(--primary-color);
 }
 
 /* GRID */
@@ -186,12 +186,13 @@ main {
 }
 
 .member-card {
-  background: white;
-  border: 1px solid #ddd;
+  background: var(--background-color);
+  border: 1px solid var(--accent-color);
   border-radius: 8px;
   overflow: hidden;
   padding: 1rem;
   text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
 }
 
 .member-card h2 {
@@ -229,7 +230,7 @@ main {
 .list-view .member-card {
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--accent-color);
   padding: .8rem;
   text-align: left;
 }
@@ -240,4 +241,183 @@ main {
 
 .list-view .member-card h2 {
   font-size: 1.1rem;
+}
+
+/* ===========================
+  HOME PAGE
+==============================*/
+
+/* ===== HERO ======= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.hero picture {
+  display: block;
+}
+
+.hero-bg {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: linear-gradient(
+    transparent 25%,
+    rgba(0, 0, 0, 0.75)
+  );
+  color: var(--background-color);
+}
+
+.hero-content h1 {
+  max-width: 550px;
+  margin: 0 0 1rem;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: .8rem 1.4rem;
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background-color .2s ease, transform .2s ease;
+
+}
+
+.cta-button:hover {
+  background-color: #d9bd7c;
+  transform: translateY(-2px);
+}
+
+/* HOME SECTIONS */
+
+.home-info {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.events, .weather, .spotlights {
+  padding: 1.2rem;
+  background-color: var(--background-color);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.home-info h2, .spotlights > h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+}
+
+/* EVENTS */
+
+.events-card {
+  padding: 1rem;
+  border-left: 4px solid var(--accent-color);
+  background-color: var(--background-color);
+}
+
+.events-card h3 {
+  margin-bottom: .5rem;
+  font-family: var(--font-heading);
+}
+
+/* CURRENT WEATHER */
+.cuerrent-weather {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cuerrent-weather figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.current-weather img {
+  width: 80px;
+  height: 80px;
+}
+
+.current-weather figcaption {
+  text-transform: capitalize;
+  font-size: .9rem;
+}
+
+#current-temp {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* THREE-DAY FORECAST */
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}
+
+#day-one, #day-two, #day-three {
+  padding: .7rem .4rem;
+  text-align: center;
+  background-color: var(--accent-color);
+  border-radius: 6px;
+}
+
+.forecast img {
+  width: 48px; /* quizas no */
+  height: 48px;
+}
+
+/* MEMBER SPOTLIGTS */
+.spotlights {
+  margin-bottom: 2rem;
+}
+
+#spotlights-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.spotlight-card {
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  margin: 1rem;
+}
+
+.spotlight-card h3 {
+  margin-bottom: .5rem;
+  font-family: var(--font-heading);
+}
+
+.spotlight-card img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 120px;
+  object-fit: contain;
+  margin: .5rem auto;
 }

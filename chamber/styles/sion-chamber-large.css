@@ -22,7 +22,7 @@
 
   .navigation {
     display: block;
-    border-bottom: solid 1px #ddd;
+    border-bottom: solid 1px var(--accent-color);
   }
 
   .navigation ul {
@@ -37,8 +37,8 @@
   }
 
   .navigation li.current a {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--background-color);
   }
 
   /* ========== MAIN ========== */

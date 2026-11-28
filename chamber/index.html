@@ -4,8 +4,140 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <meta name="description" content="">
+  <meta name="author" content="Ignacio D. Jofré Alonso">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="Sion San Luis | Business Directory">
+<meta property="og:description" content="Discover local businesses and entrepreneurs in San Luis, Argentina. Connect with business owners and support our growing community.">
+<meta property="og:image" content="https://ijofre02.github.io/wdd231/chamber/images/sion-social.jpg">
+<meta property="og:url" content="https://ijofre02.github.io/wdd231/chamber/directory.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sion San Luis Chamber of Commerce">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@600&display=swap"
+  rel="stylesheet">
+
+<link rel="stylesheet" href="styles/normalize.css">
+<link rel="stylesheet" href="styles/sion-chamber.css">
+<link rel="stylesheet" href="styles/sion-chamber-large.css">
+
+<script src="scripts/sion-chamber.js" defer></script>
+<script type="module" src="scripts/home.js"></script>
+
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
 </head>
 <body>
+  <header>
+    <img src="images/sion-social.webp" alt="site logo" width="600" height="335">
+    <span>Sion San Luis Chamber of Commerce</span>
+    <button id="ham-btn" class="hamburguer" aria-label="Menu" aria-expanded="false"></button>
+  </header>
+  <nav id="nav-bar" class="navigation">
+    <ul>
+      <li class="current"><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="discover.html">Discover</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <picture>
+        <source media="(min-width: 1000px)" srcset="images/san-luis-large.webp">
+        <source media="(min-width: 600px)" srcset="images/san-luis-medium.webp">
+        <img src="images/san-luis-small.webp" alt="Potrero de los Funes, San Luis" class="hero-bg" fetchpriority="high">
+      </picture>
+
+      <div class="hero-content">
+        <h1>Lets Growing Together</h1>
+        <a href="join.html" class="cta-button">Join Us</a>
+      </div>
+    </section>
+
+    
+    <div class="home-info">
+      <!-- CURRENT EVENTS -->
+      <section class="events">
+        <h2>Currents Events</h2>
+  
+        <article class="event-card">
+          <h3>Business Networking Meeting</h3>
+          <p>Join local enterpreneurs and business owners to connect and share ideas.</p>
+          <p>Date: First Tuesday of every month, 7PM</p>
+          <p>Place: Cerro Valle Hermoso 1881, The Church of Jesucrist of Latter Day Saints</p>
+        </article>
+      </section> 
+
+      <section class="weather">
+        <h2>San Luis Weather</h2>
+  
+        <div class="current-weather">
+          <figure>
+            <img id="weather-icon" src="" alt="">
+            <figcaption></figcaption>
+          </figure>
+          <p><span id="current-temp">--</span></p>
+        </div>
+
+        <!-- ==== THREE DAYS FORECAST ========= -->
+  
+        <h3>Forecast</h3>
+        <!-- ===== First day ===== -->
+        <div class="forecast">
+          <figure id="day-one">
+            <img id="one-icon" src="" alt="">
+            <h4 id="one-date"></h4>
+            <figcaption></figcaption>
+            <p><span id="one-temp">--</span></p>
+          </figure>
+
+           <!-- ==== Second day ====== -->
+          <figure id="day-two">
+            <img id="two-icon" src="" alt="">
+            <h4 id="two-date"></h4>
+            <figcaption></figcaption>
+            <p><span id="two-temp">--</span></p>
+          </figure>
+
+          <figure id="day-three">
+            <img id="three-icon" src="" alt="">
+            <h4 id="three-date"></h4>
+            <figcaption></figcaption>
+            <p><span id="three-temp">--</span></p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- MEMBERS -->
+     <section class="spotlights">
+      <h2>Member Spotlights</h2>
+      <div id="spotlight-cards"></div>
+     </section>
+  </main>
+
+  <footer>
+    <h2>Sion San Luis Chamber of Commerce</h2>
+    <p>Cerro Valle Hermoso 1881</p>
+    <p>Sion San Luis</p>
+    <div class="social"> <!-- target="_blank" open in a new tab -->
+      <a href="https://github.com/" target="_blank"><img src="images/github.svg" alt="Github" width="16" height="16"></a>
+      <a href="https://www.linkedin.com/in/ignacio-d-jofre/" target="_blank"><img src="images/linkedin.svg" alt="LinkedIn" width="16" height="16"></a>
+      <a href="https://facebook.com" target="_blank"><img src="images/facebook.svg" alt="Facebook" width="16" height="16"></a>
+      <a href="https://instagram.com" target="_blank"><img src="images/instagram.svg" alt="Instagram" width="16" height="16"></a>
+    </div>
+    <p>WDD231 Class Project</p>
+    <p>Ignacio D. Jofré Alonso</p>
+    <p class="copyright">&copy; <span id="currentYear"></span> Ignacio D. Jofré Alonso</p>
+    <p class="last-modified">Last Modification: <span id="lastModified"></span></p>
+  </footer>
   
 </body>
 </html>
